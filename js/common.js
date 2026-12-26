@@ -37,12 +37,11 @@
   }
 
   if (typeof SITE !== 'undefined') {
-    let adminEvents = [];
+    let allEvents = Array.isArray(SITE.events) ? SITE.events : [];
     try {
       const rawEv = localStorage.getItem('trikon_admin_events');
-      if (rawEv) adminEvents = JSON.parse(rawEv);
+      if (rawEv !== null) allEvents = JSON.parse(rawEv);
     } catch (e) {}
-    const allEvents = [...(Array.isArray(adminEvents) ? adminEvents : []), ...(Array.isArray(SITE.events) ? SITE.events : [])];
 
     populateCards('events', allEvents, (x, a) => {
       const idx = allEvents.indexOf(x);
@@ -86,9 +85,11 @@
       }
     };
 
-    let adminTeam = [];
-    try { adminTeam = JSON.parse(localStorage.getItem('trikon_admin_team') || '[]'); } catch {}
-    const allTeam = [...(Array.isArray(adminTeam) ? adminTeam : []), ...(Array.isArray(SITE.team) ? SITE.team : [])];
+    let allTeam = Array.isArray(SITE.team) ? SITE.team : [];
+    try {
+      const rawT = localStorage.getItem('trikon_admin_team');
+      if (rawT !== null) allTeam = JSON.parse(rawT);
+    } catch (e) {}
     populateCards('team', allTeam, renderMemberCard);
 
     let adminFounders = [];
@@ -132,13 +133,11 @@
     } catch (e) {}
 
     // Notices (syncs Recent Notices ticker, homepage Notices section, and notices.html + Notice Modal)
-    let adminNotices = [];
+    let notices = Array.isArray(SITE.notices) ? SITE.notices.filter(n => n && n.title) : [];
     try {
-      const raw = localStorage.getItem('trikon_admin_notices');
-      if (raw) adminNotices = JSON.parse(raw);
+      const rawN = localStorage.getItem('trikon_admin_notices');
+      if (rawN !== null) notices = JSON.parse(rawN).filter(n => n && n.title);
     } catch (e) {}
-    const baseNotices = Array.isArray(SITE.notices) ? SITE.notices.filter(n => n && n.title) : [];
-    const notices = [...(Array.isArray(adminNotices) ? adminNotices : []), ...baseNotices];
 
     const openNoticeModal = n => {
       let modal = document.getElementById('notice-modal');

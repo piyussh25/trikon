@@ -184,6 +184,20 @@
       if (idVal === ADMIN_ID && passVal === ADMIN_PASS) {
         loginCard.hidden = true;
         panel.hidden = false;
+        if (typeof SITE !== 'undefined') {
+          if (localStorage.getItem('trikon_admin_notices') === null && Array.isArray(SITE.notices)) {
+            localStorage.setItem('trikon_admin_notices', JSON.stringify(SITE.notices));
+          }
+          if (localStorage.getItem('trikon_admin_events') === null && Array.isArray(SITE.events)) {
+            localStorage.setItem('trikon_admin_events', JSON.stringify(SITE.events));
+          }
+          if (localStorage.getItem('trikon_admin_founders') === null && Array.isArray(SITE.founders)) {
+            localStorage.setItem('trikon_admin_founders', JSON.stringify(SITE.founders.filter(f => f && f.name)));
+          }
+          if (localStorage.getItem('trikon_admin_team') === null && Array.isArray(SITE.team)) {
+            localStorage.setItem('trikon_admin_team', JSON.stringify(SITE.team.filter(t => t && t.name)));
+          }
+        }
         renderAdminNotices();
         renderAdminEvents();
         renderAdminTeam();
