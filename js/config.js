@@ -38,7 +38,7 @@ const SITE={
       title:"International conference",
       date:"22 december 2026",
       text:"International conference organized by TRIKON — The Mathematics Society of NSUT.",
-      link:""
+      link:"https://drive.google.com/drive/folders/1jB-9JlnPp5qQmbc6yNIYA1tOIsQHtHll"
     }
   ],
   team:[
