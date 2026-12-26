@@ -59,10 +59,11 @@
       const params = new URLSearchParams(location.search);
       const idx = parseInt(params.get('id') || '0', 10);
 
-      let adminEvents = [];
-      try { adminEvents = JSON.parse(localStorage.getItem('trikon_admin_events') || '[]'); } catch {}
-      const baseEvents = (typeof SITE !== 'undefined' && Array.isArray(SITE.events)) ? SITE.events : [];
-      const allEvents = [...(Array.isArray(adminEvents) ? adminEvents : []), ...baseEvents];
+      let allEvents = (typeof SITE !== 'undefined' && Array.isArray(SITE.events)) ? SITE.events : [];
+      try {
+        const rawEv = localStorage.getItem('trikon_admin_events');
+        if (rawEv !== null) allEvents = JSON.parse(rawEv);
+      } catch {}
       const ev = allEvents[idx];
 
       if (!ev) {
