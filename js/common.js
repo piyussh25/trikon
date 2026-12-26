@@ -1,4 +1,7 @@
 (() => {
+  window.addEventListener('pageshow', () => {
+    document.querySelectorAll('.trikon-transition-overlay').forEach(el => el.remove());
+  });
   const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const here = location.pathname.split('/').pop() || 'index.html';
 
