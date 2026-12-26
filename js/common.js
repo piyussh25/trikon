@@ -92,14 +92,13 @@
     } catch (e) {}
     populateCards('team', allTeam, renderMemberCard);
 
-    let adminFounders = [];
-    try { adminFounders = JSON.parse(localStorage.getItem('trikon_admin_founders') || '[]'); } catch {}
-
     const foundersBox = document.querySelector('#founders .cards');
-    const foundersList = (Array.isArray(adminFounders) && adminFounders.length)
-      ? adminFounders
-      : (Array.isArray(SITE.founders) ? SITE.founders : []);
-    if (foundersBox && foundersList.length) {
+    let foundersList = Array.isArray(SITE.founders) ? SITE.founders : [];
+    try {
+      const rawF = localStorage.getItem('trikon_admin_founders');
+      if (rawF !== null) foundersList = JSON.parse(rawF);
+    } catch {}
+    if (foundersBox) {
       foundersBox.textContent = '';
       foundersList.forEach((x, idx) => {
         const a = el('article', '', foundersBox);
