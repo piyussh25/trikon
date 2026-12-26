@@ -157,9 +157,15 @@
         <p class="admin-msg" id="h-status" hidden></p>
       </div>
       <div class="admin-card">
-        <h2>Save Changes Permanently for All Visitors</h2>
-        <p style="font-size:0.9rem;color:#475569;margin-bottom:14px;">Changes made above are saved immediately in this browser. To make them visible to <strong>all visitors</strong> on GitHub Pages / live site, download the updated <code>config.js</code> and replace <code>js/config.js</code> in your repository.</p>
-        <button type="button" class="admin-btn" id="export-config-btn">Download Updated config.js</button>
+        <h2>GitHub Auto-Push (Save Live for All Visitors)</h2>
+        <p style="font-size:0.9rem;color:#475569;margin-bottom:14px;">Enter a GitHub Personal Access Token (with <code>repo</code> permission) once. Whenever you click <strong>Push Live to GitHub</strong>, your changes are committed directly to <code>piyussh25/trikon</code>.</p>
+        <div class="admin-field">
+          <label for="gh-token">GitHub Token</label>
+          <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx">
+        </div>
+        <button type="button" class="admin-btn" id="push-gh-btn">Push Live to GitHub</button>
+        <button type="button" class="admin-btn-sec" id="export-config-btn">Download config.js</button>
+        <p class="admin-msg" id="gh-status" hidden></p>
       </div>
     </div>
   </main>
@@ -430,7 +436,7 @@
       st.hidden = false;
     });
 
-    document.getElementById('export-config-btn').addEventListener('click', () => {
+    function buildConfigContent() {
       const n = getAdminNotices();
       const e = getAdminEvents();
       const f = (() => { try { return JSON.parse(localStorage.getItem('trikon_admin_founders') || '[]'); } catch { return []; } })();
@@ -447,8 +453,49 @@
         events: [...e, ...(base.events || [])],
         team: [...t, ...(base.team || [])]
       };
-      const content = '/* ===== EDIT ONLY THIS BLOCK TO UPDATE THE SITE ===== */\nconst SITE=' + JSON.stringify(merged, null, 2) + ';\n';
-      const blob = new Blob([content], { type: 'application/javascript' });
+      return '/* ===== EDIT ONLY THIS BLOCK TO UPDATE THE SITE ===== */\nconst SITE=' + JSON.stringify(merged, null, 2) + ';\n';
+    }
+
+    const savedToken = localStorage.getItem('trikon_gh_token');
+    if (savedToken) document.getElementById('gh-token').value = savedToken;
+
+    document.getElementById('push-gh-btn').addEventListener('click', async () => {
+      const token = document.getElementById('gh-token').value.trim();
+      const st = document.getElementById('gh-status');
+      if (!token) {
+        st.textContent = 'Please enter your GitHub Token first.';
+        st.className = 'admin-msg admin-err';
+        st.hidden = false;
+        return;
+      }
+      localStorage.setItem('trikon_gh_token', token);
+      st.className = 'admin-msg';
+      st.textContent = 'Pushing to GitHub...';
+      st.hidden = false;
+      try {
+        const api = 'https://api.github.com/repos/piyussh25/trikon/contents/js/config.js';
+        const getRes = await fetch(api, { headers: { Authorization: 'Bearer ' + token } });
+        const fileData = await getRes.json();
+        const encoded = btoa(unescape(encodeURIComponent(buildConfigContent())));
+        const putRes = await fetch(api, {
+          method: 'PUT',
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: 'Admin update via TRIKON Admin Panel',
+            content: encoded,
+            sha: fileData.sha
+          })
+        });
+        if (!putRes.ok) throw new Error('GitHub API error ' + putRes.status);
+        st.textContent = 'Pushed live to GitHub! Site will update in ~1 minute.';
+      } catch (err) {
+        st.className = 'admin-msg admin-err';
+        st.textContent = 'Push failed: ' + err.message;
+      }
+    });
+
+    document.getElementById('export-config-btn').addEventListener('click', () => {
+      const blob = new Blob([buildConfigContent()], { type: 'application/javascript' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'config.js';
