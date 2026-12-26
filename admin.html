@@ -352,6 +352,7 @@
           actions.style.display = 'flex';
           actions.style.gap = '6px';
           const editBtn = document.createElement('button');
+          editBtn.type = 'button';
           editBtn.className = 'admin-btn-sec';
           editBtn.style.marginLeft = '0';
           editBtn.style.padding = '6px 12px';
@@ -367,6 +368,7 @@
             document.getElementById('t-name').focus();
           };
           const del = document.createElement('button');
+          del.type = 'button';
           del.className = 'del-btn';
           del.textContent = 'Delete';
           del.onclick = () => {
