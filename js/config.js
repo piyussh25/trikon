@@ -6,8 +6,13 @@ const SITE={
   phone:"",
   facultyAdvisor:"",
   founders:[
-    // Replace with real details; add or remove lines as needed
-    {name:"", role:"Founder", link:""},
+    {
+      name:"Dr. Deepika Singh",
+      role:"Founder",
+      photo:"assets/dr-deepika-singh.jpg",
+      bio:"Dr. Deepika Singh is an Assistant Professor in the Department of Mathematics at Netaji Subhas University of Technology, New Delhi. She earned her Ph.D. degree in Mathematics from the Department of Applied Mathematics and Scientific Computing, Indian Institute of Technology Roorkee. Her academic work is centered on the analytical study of nonlinear wave and flow models arising in gas-dynamical and related physical systems. Her research investigates shock propagation, discontinuities, and evolving flow structures, with the aim of obtaining mathematical solutions that help explain such phenomena in applied scientific problems. She has published 19 research papers in reputed peer-reviewed international journals.",
+      link:""
+    },
     {name:"", role:"Co-founder", link:""},
     {name:"", role:"Co-founder", link:""},
   ],
