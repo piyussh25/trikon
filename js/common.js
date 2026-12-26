@@ -1,4 +1,24 @@
 (() => {
+  window.addEventListener('pageshow', () => {
+    document.querySelectorAll('.trikon-transition-overlay').forEach(el => el.remove());
+  });
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const href = a.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    if (!href.includes('.html')) return;
+    e.preventDefault();
+    const ov = document.createElement('div');
+    ov.className = 'trikon-transition-overlay';
+    ov.innerHTML = '<img src="assets/logo.png" alt="TRIKON">';
+    document.body.append(ov);
+    setTimeout(() => {
+      ov.remove();
+      location.href = href;
+    }, 400);
+  });
   const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const here = location.pathname.split('/').pop() || 'index.html';
 
@@ -61,7 +81,10 @@
         ov.className = 'trikon-transition-overlay';
         ov.innerHTML = '<img src="assets/logo.png" alt="TRIKON">';
         document.body.append(ov);
-        setTimeout(() => { location.href = `event.html?id=${idx}`; }, 550);
+        setTimeout(() => {
+          ov.remove();
+          location.href = `event.html?id=${idx}`;
+        }, 550);
       };
       foot.append(viewBtn);
     });

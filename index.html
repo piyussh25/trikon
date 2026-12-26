@@ -6,13 +6,42 @@
   <meta name="description" content="TRIKON, the Mathematics Society of NSUT: puzzles, workshops, projects, speaker sessions and research-based mathematics.">
   <link rel="icon" href="assets/logo.png">
   <title>TRIKON — The Mathematics Society of NSUT</title>
-  <script>try{if(!sessionStorage.getItem('intro')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},3200)}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div class="cinematic-intro" id="cinematic-intro" aria-hidden="true">
+    <div class="ci-space">
+      <span style="--x:12%;--y:22%;--d:0s">∑</span>
+      <span style="--x:84%;--y:18%;--d:0.2s">π</span>
+      <span style="--x:20%;--y:78%;--d:0.4s">∫</span>
+      <span style="--x:78%;--y:74%;--d:0.1s">∞</span>
+      <span style="--x:48%;--y:14%;--d:0.3s">△</span>
+      <span style="--x:16%;--y:50%;--d:0.5s">∇</span>
+      <span style="--x:86%;--y:48%;--d:0.25s">√</span>
+      <span style="--x:50%;--y:84%;--d:0.35s">e<sup>iπ</sup>+1=0</span>
+    </div>
+    <div class="ci-logos">
+      <div class="ci-ring" aria-hidden="true"></div>
+      <img src="assets/nsut-logo.png" alt="NSUT" class="ci-logo ci-nsut">
+      <span class="ci-cross">×</span>
+      <img src="assets/logo.png" alt="TRIKON" class="ci-logo ci-trikon">
+    </div>
+    <div class="ci-title" aria-label="TRIKON">
+      <span style="--ld:1.4s">T</span><span style="--ld:1.7s">R</span><span style="--ld:2.0s">I</span><span style="--ld:2.3s">K</span><span style="--ld:2.6s">O</span><span style="--ld:2.9s">N</span>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var el=document.getElementById('cinematic-intro');
+      if(!el)return;
+      var hide=function(){el.classList.add('ci-hide');setTimeout(function(){el.remove()},700);};
+      el.addEventListener('click',hide);
+      setTimeout(hide,5500);
+    })();
+  </script>
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="tri-strip" aria-hidden="true"></div>
 
