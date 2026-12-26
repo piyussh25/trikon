@@ -1,19 +1,261 @@
-<!doctype html><html lang="en"><head>
-<link rel="icon" href="assets/logo.png"><meta charset="utf-8">
-<meta name="description" content="TRIKON, the Mathematics Society of NSUT: puzzles, workshops, projects, speaker sessions and research-based mathematics."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maths Lab | TRIKON</title>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="TRIKON Maths Lab: interactive Mandelbrot set, triple double pendulum chaos, and Barnsley fern.">
+  <link rel="icon" href="assets/logo.png">
+  <title>Maths Lab | TRIKON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="tri-strip" aria-hidden="true"></div>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"></head><body>
-<nav class="top"><a class="home" href="index.html" aria-label="TRIKON home"><img src="assets/logo.png" alt=""></a><div><a href="index.html">Home</a><a href="daily.html">Daily</a><a href="lab.html">Lab</a><a href="about.html">About &amp; Team</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></div></nav>
-<main>
-<section><div class="w split"><div><h2>Mandelbrot set</h2><p>Repeat z → z² + c and colour each c by how fast z escapes. Tap any edge to zoom in.</p><p class="means">Look closer. There is always more.</p><button class="btn" id="mr">Reset</button></div><canvas id="mb" width="600" height="450" role="img" aria-label="Mandelbrot set"></canvas></div></section>
-<section><div class="w split"><div><h2>Chaos</h2><p>Three double pendulums start 0.001 radians apart. Watch them disagree.</p><p class="means">No two minds take the same path.</p><button class="btn" id="pr">Restart</button></div><canvas id="dp" width="600" height="600" role="img" aria-label="Chaos"></canvas></div></section>
-<section><div class="w split"><div><h2>A fern from four equations</h2><p style="margin:14px 0">Start at (0, 0). Pick a rule at random, move the point, plot it, repeat. Tap a rule to see which part it draws.</p><div id="rules"><button aria-pressed="false" style="--c:#ffffff"><b>Stem</b> · chosen 1%<br><i>x′ = 0, y′ = 0.16y</i></button><button aria-pressed="false" style="--c:#8fc96b"><b>Smaller copy of the whole leaf</b> · chosen 85%<br><i>x′ = 0.85x + 0.04y, y′ = −0.04x + 0.85y + 1.6</i></button><button aria-pressed="false" style="--c:#e8b84a"><b>Left leaflet</b> · chosen 7%<br><i>x′ = 0.2x − 0.26y, y′ = 0.23x + 0.22y + 1.6</i></button><button aria-pressed="false" style="--c:#e0714f"><b>Right leaflet</b> · chosen 7%<br><i>x′ = −0.15x + 0.28y, y′ = 0.26x + 0.24y + 0.44</i></button></div><p>Points plotted: <b id="count">0</b></p><button class="btn" id="again">Grow again</button><p class="means">Small habits, patiently repeated, grow into something alive.</p></div><canvas id="fern" width="600" height="700" role="img" aria-label="Barnsley fern growing"></canvas></div></section>
-</main>
-<footer><p>TRIKON, The Mathematics Society of NSUT</p><p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#">Back to top</a></p><p>© 2026 TRIKON, The Mathematics Society of NSUT. All rights reserved.</p></footer>
-<div id="sym" aria-hidden="true"></div>
-<script src="js/config.js"></script>
-<script src="js/common.js"></script>
-<script src="js/lab.js"></script>
-</body></html>
+  <div class="utility-bar">
+    <div class="w utility-inner">
+      <div class="utility-org">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Netaji Subhas University of Technology · Dwarka, New Delhi</span>
+      </div>
+      <div class="utility-tools">
+        <span class="ist-clock" id="ist-clock" aria-label="Indian Standard Time">IST --:--</span>
+        <div class="font-controls" role="group" aria-label="Text size">
+          <button type="button" data-font="sm" aria-pressed="false" title="Smaller text">A−</button>
+          <button type="button" data-font="md" aria-pressed="true" title="Default text">A</button>
+          <button type="button" data-font="lg" aria-pressed="false" title="Larger text">A+</button>
+        </div>
+        <a class="utility-link" href="daily.html">Daily Problem</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- White Institutional Masthead -->
+  <div class="masthead">
+    <div class="w masthead-inner">
+      <a class="brand" href="index.html" aria-label="TRIKON home">
+        <span class="brand-crest"><img src="assets/logo.png" alt="TRIKON logo"></span>
+        <span class="brand-text">
+          <span class="brand-name">TRIKON</span>
+          <span class="brand-sub">The Mathematics Society of NSUT</span>
+        </span>
+      </a>
+      <div class="masthead-center">
+        <div class="masthead-center-badge">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#0A366C" stroke-width="1.5"/>
+            <path d="M20 6 L32 28 H8 Z" fill="none" stroke="#C96A1B" stroke-width="1.6"/>
+            <circle cx="20" cy="20" r="3" fill="#146847"/>
+          </svg>
+          <div>
+            <span class="masthead-inst">Netaji Subhas University of Technology</span>
+            <span class="masthead-loc" style="display:block">Sector 3, Dwarka, New Delhi · Mathematics Society</span>
+          </div>
+        </div>
+      </div>
+      <div class="masthead-right">
+        <a class="nsut-logo-link" href="https://www.nsut.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="Netaji Subhas University of Technology official website">
+          <img src="assets/nsut-logo.png" alt="NSUT Logo">
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div id="bar" aria-hidden="true"></div>
+    <div class="w nav-inner">
+      <a class="nav-mobile-brand" href="index.html">TRIKON · NSUT</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="daily.html">Daily</a>
+        <a href="lab.html">Lab</a>
+        <a href="about.html">About &amp; Team</a>
+        <a href="events.html">Events</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero dark-band">
+      <svg class="page-hero-art" viewBox="0 0 240 240" aria-hidden="true">
+        <circle cx="120" cy="120" r="96" fill="none" stroke="#DFBA63" stroke-width="1.2"/>
+        <path d="M120 24 L203 168 L37 168 Z" fill="none" stroke="#DFBA63" stroke-width="1.4"/>
+        <path d="M120 72 L162 144 L78 144 Z" fill="none" stroke="#DFBA63" stroke-width="1.1"/>
+      </svg>
+      <div class="w">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Maths Lab</span>
+        </nav>
+        <h1>Maths Lab</h1>
+        <p>Interactive experiments in fractals, chaos theory, and iterated function systems. Touch, zoom, and observe emergence in real time.</p>
+      </div>
+    </section>
+
+    <!-- MANDELBROT SET -->
+    <section class="band-light">
+      <div class="w split">
+        <div data-reveal>
+          <span class="eyebrow">01 · Complex Dynamics</span>
+          <h2>Mandelbrot set</h2>
+          <div class="sec-rule"></div>
+          <p class="lead">Repeat <code>z → z² + c</code> and colour each <code>c</code> by how fast <code>z</code> escapes. Tap any boundary region to zoom deeper.</p>
+          <p class="means">Look closer. There is always more.</p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-navy" id="mr">Reset zoom</button>
+          </div>
+        </div>
+
+        <div class="instrument" data-reveal style="--d:120ms">
+          <div class="instrument-head">
+            <span class="instrument-dot">Complex Plane · z → z² + c</span>
+            <span>Zoom: <strong id="mb-zoom">1.0×</strong></span>
+          </div>
+          <div class="instrument-body">
+            <canvas class="lab-canvas" id="mb" width="600" height="450" role="img" aria-label="Mandelbrot set"></canvas>
+          </div>
+          <div class="instrument-foot">
+            <span>Click anywhere on the fractal to zoom 3×</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOUBLE PENDULUM CHAOS -->
+    <section class="band-paper">
+      <div class="w split">
+        <div data-reveal>
+          <span class="eyebrow">02 · Sensitive Dependence</span>
+          <h2>Chaos</h2>
+          <div class="sec-rule"></div>
+          <p class="lead">Three double pendulums start just 0.001 radians apart. Watch their trajectories agree briefly, then diverge into completely different futures.</p>
+          <p class="means">No two minds take the same path.</p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-navy" id="pr">Restart simulation</button>
+            <button type="button" class="btn btn-outline" id="dp-pause">Pause</button>
+          </div>
+        </div>
+
+        <div class="instrument" data-reveal style="--d:120ms">
+          <div class="instrument-head">
+            <span class="instrument-dot">Runge-Kutta 4 · Δθ₀ = 0.001 rad</span>
+            <span>Gold · Saffron · Emerald</span>
+          </div>
+          <div class="instrument-body">
+            <canvas class="lab-canvas" id="dp" width="600" height="600" role="img" aria-label="Three double pendulums demonstrating chaos"></canvas>
+          </div>
+          <div class="instrument-foot">
+            <span>Deterministic equations, unpredictable long-term paths</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARNSLEY FERN -->
+    <section class="band-white">
+      <div class="w split">
+        <div data-reveal>
+          <span class="eyebrow">03 · Iterated Function System</span>
+          <h2>A fern from four equations</h2>
+          <div class="sec-rule"></div>
+          <p class="lead">Start at (0, 0). Pick a rule at random, move the point, plot it, repeat. Tap a rule below to highlight which part of the fern it draws.</p>
+
+          <div id="rules">
+            <button type="button" aria-pressed="false" style="--c:#94A3B8">
+              <b>Stem</b> · chosen 1%<br>
+              <i>x′ = 0, y′ = 0.16y</i>
+            </button>
+            <button type="button" aria-pressed="false" style="--c:#2B936A">
+              <b>Smaller copy of the whole leaf</b> · chosen 85%<br>
+              <i>x′ = 0.85x + 0.04y, y′ = −0.04x + 0.85y + 1.6</i>
+            </button>
+            <button type="button" aria-pressed="false" style="--c:#DFBA63">
+              <b>Left leaflet</b> · chosen 7%<br>
+              <i>x′ = 0.2x − 0.26y, y′ = 0.23x + 0.22y + 1.6</i>
+            </button>
+            <button type="button" aria-pressed="false" style="--c:#E58A3C">
+              <b>Right leaflet</b> · chosen 7%<br>
+              <i>x′ = −0.15x + 0.28y, y′ = 0.26x + 0.24y + 0.44</i>
+            </button>
+          </div>
+
+          <p class="lab-stat">Points plotted: <b id="count">0</b></p>
+          <button type="button" class="btn btn-navy" id="again">Grow again</button>
+          <p class="means" style="display:block;margin-top:20px">Small habits, patiently repeated, grow into something alive.</p>
+        </div>
+
+        <div class="instrument" data-reveal style="--d:120ms">
+          <div class="instrument-head">
+            <span class="instrument-dot">Barnsley Fern · 20,000 iterations</span>
+            <span>Affine Chaos</span>
+          </div>
+          <div class="instrument-body">
+            <canvas class="lab-canvas" id="fern" width="600" height="700" role="img" aria-label="Barnsley fern growing"></canvas>
+          </div>
+          <div class="instrument-foot">
+            <span>Tap any rule on the left to isolate its contribution</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-tri" aria-hidden="true"></div>
+    <div class="w">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="TRIKON emblem">
+            <div>
+              <strong>TRIKON</strong>
+              <span>The Mathematics Society of NSUT</span>
+            </div>
+          </div>
+          <p class="footer-addr">Netaji Subhas University of Technology<br>Sector 3, Dwarka, New Delhi 110078</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="daily.html">Daily Problem</a></li>
+            <li><a href="lab.html">Maths Lab</a></li>
+            <li><a href="about.html">About &amp; Team</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Society &amp; Study</h4>
+          <ul>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="resources.html">Study Resources</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TRIKON, The Mathematics Society of NSUT. All rights reserved.</span>
+        <span>Student-run Mathematics Society · NSUT New Delhi</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="sym" aria-hidden="true"></div>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/lab.js"></script>
+</body>
+</html>

@@ -1,15 +1,171 @@
-<!doctype html><html lang="en"><head>
-<link rel="icon" href="assets/logo.png"><meta charset="utf-8">
-<meta name="description" content="TRIKON, the Mathematics Society of NSUT: puzzles, workshops, projects, speaker sessions and research-based mathematics."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Resources | TRIKON</title>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Study material for the mathematical subjects at NSUT, curated by TRIKON.">
+  <link rel="icon" href="assets/logo.png">
+  <title>Resources | TRIKON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="tri-strip" aria-hidden="true"></div>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"></head><body>
-<nav class="top"><a class="home" href="index.html" aria-label="TRIKON home"><img src="assets/logo.png" alt=""></a><div><a href="index.html">Home</a><a href="daily.html">Daily</a><a href="lab.html">Lab</a><a href="about.html">About &amp; Team</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></div></nav>
-<main><section><div class="w"><h1>Resources</h1><p>Study material for the mathematical subjects at NSUT. These are public sources, not official course material, so check your syllabus.</p><p><input id="find" type="search" placeholder="Search a subject" aria-label="Search a subject"></p><div class="cards" id="res"></div></div></section></main>
-<footer><p>TRIKON, The Mathematics Society of NSUT</p><p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#">Back to top</a></p><p>© 2026 TRIKON, The Mathematics Society of NSUT. All rights reserved.</p></footer>
-<div id="sym" aria-hidden="true"></div>
-<script src="js/config.js"></script>
-<script src="js/common.js"></script>
-<script src="js/resources.js"></script>
-</body></html>
+  <div class="utility-bar">
+    <div class="w utility-inner">
+      <div class="utility-org">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Netaji Subhas University of Technology · Dwarka, New Delhi</span>
+      </div>
+      <div class="utility-tools">
+        <span class="ist-clock" id="ist-clock" aria-label="Indian Standard Time">IST --:--</span>
+        <div class="font-controls" role="group" aria-label="Text size">
+          <button type="button" data-font="sm" aria-pressed="false" title="Smaller text">A−</button>
+          <button type="button" data-font="md" aria-pressed="true" title="Default text">A</button>
+          <button type="button" data-font="lg" aria-pressed="false" title="Larger text">A+</button>
+        </div>
+        <a class="utility-link" href="daily.html">Daily Problem</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- White Institutional Masthead -->
+  <div class="masthead">
+    <div class="w masthead-inner">
+      <a class="brand" href="index.html" aria-label="TRIKON home">
+        <span class="brand-crest"><img src="assets/logo.png" alt="TRIKON logo"></span>
+        <span class="brand-text">
+          <span class="brand-name">TRIKON</span>
+          <span class="brand-sub">The Mathematics Society of NSUT</span>
+        </span>
+      </a>
+      <div class="masthead-center">
+        <div class="masthead-center-badge">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="#0A366C" stroke-width="1.5"/>
+            <path d="M20 6 L32 28 H8 Z" fill="none" stroke="#C96A1B" stroke-width="1.6"/>
+            <circle cx="20" cy="20" r="3" fill="#146847"/>
+          </svg>
+          <div>
+            <span class="masthead-inst">Netaji Subhas University of Technology</span>
+            <span class="masthead-loc" style="display:block">Sector 3, Dwarka, New Delhi · Mathematics Society</span>
+          </div>
+        </div>
+      </div>
+      <div class="masthead-right">
+        <a class="nsut-logo-link" href="https://www.nsut.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="Netaji Subhas University of Technology official website">
+          <img src="assets/nsut-logo.png" alt="NSUT Logo">
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div id="bar" aria-hidden="true"></div>
+    <div class="w nav-inner">
+      <a class="nav-mobile-brand" href="index.html">TRIKON · NSUT</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="daily.html">Daily</a>
+        <a href="lab.html">Lab</a>
+        <a href="about.html">About &amp; Team</a>
+        <a href="events.html">Events</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero dark-band">
+      <svg class="page-hero-art" viewBox="0 0 240 240" aria-hidden="true">
+        <circle cx="120" cy="120" r="96" fill="none" stroke="#DFBA63" stroke-width="1.2"/>
+        <path d="M120 24 L203 168 L37 168 Z" fill="none" stroke="#DFBA63" stroke-width="1.5"/>
+      </svg>
+      <div class="w">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Resources</span>
+        </nav>
+        <h1>Resources</h1>
+        <p>Study material for the mathematical subjects at NSUT. These are public sources, not official course material, so check your syllabus.</p>
+      </div>
+    </section>
+
+    <section class="band-light">
+      <div class="w">
+        <div class="search-bar" data-reveal>
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="find" type="search" placeholder="Search a subject or textbook…" aria-label="Search a subject">
+          </div>
+          <span class="search-count" id="res-count" aria-live="polite"></span>
+        </div>
+
+        <div class="cards" id="res"></div>
+        <div class="empty-state" id="res-empty" hidden>No matching subjects found. Try another keyword.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-tri" aria-hidden="true"></div>
+    <div class="w">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="TRIKON emblem">
+            <div>
+              <strong>TRIKON</strong>
+              <span>The Mathematics Society of NSUT</span>
+            </div>
+          </div>
+          <p class="footer-addr">Netaji Subhas University of Technology<br>Sector 3, Dwarka, New Delhi 110078</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="daily.html">Daily Problem</a></li>
+            <li><a href="lab.html">Maths Lab</a></li>
+            <li><a href="about.html">About &amp; Team</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Society &amp; Study</h4>
+          <ul>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="resources.html">Study Resources</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TRIKON, The Mathematics Society of NSUT. All rights reserved.</span>
+        <span>Student-run Mathematics Society · NSUT New Delhi</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="sym" aria-hidden="true"></div>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/resources.js"></script>
+</body>
+</html>

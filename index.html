@@ -1,35 +1,230 @@
-<!doctype html><html lang="en"><head>
-<link rel="icon" href="assets/logo.png"><meta charset="utf-8"><style>html.pre::before{content:'';position:fixed;inset:0;background:#050b0e;z-index:19}</style><script>try{if(!sessionStorage.getItem('intro')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},4000)}}catch(e){}</script>
-<meta name="description" content="TRIKON, the Mathematics Society of NSUT: puzzles, workshops, projects, speaker sessions and research-based mathematics."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TRIKON, The Mathematics Society of NSUT</title>
-<meta name="claude:search" content="Interactive landing page for TRIKON, the mathematics society of NSUT. Visitors drag a Sierpinski chaos game, tap a triangle, tune Fourier waves and a sunflower spiral, and read about research and activities, in black, gold and parchment.">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"></head><body>
-<nav class="top"><a class="home" href="index.html" aria-label="TRIKON home"><img src="assets/logo.png" alt=""></a><div><a href="index.html">Home</a><a href="daily.html">Daily</a><a href="lab.html">Lab</a><a href="about.html">About &amp; Team</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></div></nav>
-<header class="w">
-<div class="hero" style="padding-left:0;padding-right:0"><div><h1>TRIKON</h1><p class="tag">Where curiosity meets purpose.</p><p>The Mathematics Society of Netaji Subhas University of Technology. More than numbers, a way of seeing the world.</p><a class="btn" href="#join">Join the movement</a></div>
-<div><canvas id="s" width="920" height="820" role="img" aria-label="Points forming a Sierpinski triangle. Drag its corners to reshape it."></canvas><p class="hint">Random points, one simple rule. Drag a corner.</p><p class="means">One point alone is nothing. Together, a shape.</p></div></div></header>
-<noscript><p class="w">Turn on JavaScript to use the interactive graphics.</p></noscript><main>
-<div class="flow" aria-hidden="true"><svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMid slice"><path id="wv" d="M-100 70 q 200 -60 400 0 t 400 0 q 200 -60 400 0 t 400 0 q 200 -60 400 0 t 400 0" fill="none"/><text><textPath href="#wv" id="tp">e^iπ + 1 = 0</textPath></text></svg></div>
-<section class="paper" id="what"><div class="w"><h2>What is TRIKON?</h2><p>We are NSUT’s community for people who like asking “why?”. This is not about grades or exams. It is about finding patterns, solving problems together and seeing mathematics at work in music, technology, finance, architecture and design.</p>
-<div class="cols"><div><h3>Who we are</h3><p>Students who want to explore mathematics beyond the classroom, open to every discipline on campus.</p></div><div><h3>Our vision</h3><p>A dynamic community where the beauty of mathematics is celebrated, analytical and creative thinking is nurtured, and students explore beyond every boundary.</p></div><div><h3>Our mission</h3><p>To foster mathematical exploration, critical thinking and innovation, and create real opportunities to learn and collaborate.</p></div></div></div></section>
-<section class="journey" aria-label="A spiral that draws itself as you scroll"><div><svg viewBox="-210 -210 420 420" aria-hidden="true"><g id="rot" fill="none" stroke="#d9b362"><path id="sp" stroke-width="3"/><g id="dots" fill="#f2e8d0" stroke="none"></g></g></svg><h2 id="cap" aria-live="polite">It starts with a point.</h2><p class="means">One question, ever widening.</p></div></section>
-<section id="name"><div class="w split"><div><h2>Why “TRIKON”?</h2><p>Trikon means triangle. For us it is where three forces meet. Tap a corner.</p><h3 id="ft" style="color:var(--gold);margin-top:24px">Analytical thinking</h3><p id="fd" aria-live="polite">Logic, proof and reason.</p></div>
-<svg class="pick" viewBox="0 0 400 360"><path d="M200 50L350 310H50Z" fill="none" stroke="#d9b362" stroke-width="2"/>
-<g tabindex="0" role="button" aria-pressed="true" data-t="Analytical thinking" data-d="Logic, proof and reason."><circle cx="200" cy="50" r="36"/></g>
-<g tabindex="0" role="button" aria-pressed="false" data-t="Pure creativity" data-d="Imagination, form and play."><circle cx="50" cy="310" r="36"/></g>
-<g tabindex="0" role="button" aria-pressed="false" data-t="Infinite direction" data-d="Purpose, vision and motion."><circle cx="350" cy="310" r="36"/></g></svg></div></section>
-<section class="paper" id="research"><div class="w split"><div><h2>Towards research</h2><p>We also work towards research-based mathematics: reading beyond the syllabus, asking open questions and testing ideas rigorously.</p><p class="means">Every thread changes the whole.</p></div><canvas id="tt" width="700" height="700" role="img" aria-label="Animated times table on a circle"></canvas></div></section>
-<section class="lorenz"><div class="w"><h2>Order inside chaos</h2><p>The Lorenz system: three simple equations whose path never exactly repeats, yet keeps its shape. Drag sideways to turn it.</p><p class="means">We wander, and still belong.</p><canvas width="1000" height="640" role="img" aria-label="Rotating Lorenz attractor"></canvas></div></section>
-<section class="journey" id="morph" aria-label="Particles changing shape as you scroll"><div><canvas width="800" height="800" aria-hidden="true"></canvas><h2 aria-live="polite">Triangle</h2><p class="means">Many forms, the same us.</p></div></section>
-<section id="do" class="paper" style="--gold:var(--bronze)"><div class="w"><h2>What we do</h2><p>Tap a tile.</p><div class="tiles"><button aria-expanded="false"><b aria-hidden="true">?</b><h3>Puzzles</h3><span>Competitions that reward clever thinking.</span></button><button aria-expanded="false"><b aria-hidden="true">∫</b><h3>Workshops</h3><span>Maths with tech, finance, art and design.</span></button><button aria-expanded="false"><b aria-hidden="true">△</b><h3>Projects</h3><span>Teams drawn from across departments.</span></button><button aria-expanded="false"><b aria-hidden="true">π</b><h3>Speakers</h3><span>Sessions with industry experts.</span></button></div></div></section>
-<section id="events" hidden><div class="w"><h2>Events</h2><div class="cards"></div></div></section>
-<section id="today"><div class="w"><h2>Today at TRIKON</h2><div class="cards"><article><h3>Question of the day</h3><p>A fresh question every midnight.</p><a class="btn" href="daily.html">Solve today’s question →</a></article><article><h3>Mathematician of the day</h3><p>Meet the people behind the ideas.</p><a class="btn" href="daily.html#person">Meet today’s mathematician →</a></article></div></div></section>
-<section class="join" id="join"><div class="w"><h2>Are you in?</h2><p>Where minds connect, ideas evolve and mathematics inspires infinite possibilities. Follow TRIKON to hear about our next event.</p><p id="links" style="margin-top:24px">Social links coming soon.</p></div></section>
-</main>
-<footer><p>TRIKON, The Mathematics Society of NSUT</p><p><a href="#what">About</a><a href="contact.html">Contact</a><a href="#">Back to top</a></p><p>© 2026 TRIKON, The Mathematics Society of NSUT. All rights reserved.</p></footer>
-<div id="bar"></div><div id="sym" aria-hidden="true"></div>
-<script src="js/config.js"></script>
-<script src="js/common.js"></script>
-<script src="js/lab.js"></script>
-<script src="js/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="TRIKON, the Mathematics Society of NSUT: puzzles, workshops, projects, speaker sessions and research-based mathematics.">
+  <link rel="icon" href="assets/logo.png">
+  <title>TRIKON — The Mathematics Society of NSUT</title>
+  <script>try{if(!sessionStorage.getItem('intro')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},3200)}}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="tri-strip" aria-hidden="true"></div>
+
+  <!-- Logo-only Institutional Masthead (matching reference image, without Sports Ministry) -->
+  <div class="masthead">
+    <div class="w masthead-logos">
+      <a class="brand-crest-only" href="index.html" aria-label="TRIKON home">
+        <img src="assets/logo.png" alt="TRIKON logo">
+      </a>
+      <div class="gov-logos">
+        <a href="https://www.csir.res.in/" target="_blank" rel="noopener noreferrer"><img src="assets/csir-logo.jpg" alt="CSIR India Logo" class="header-logo"></a>
+        <a href="https://nbhm.dae.gov.in/" target="_blank" rel="noopener noreferrer"><img src="assets/nbhm-logo.jpg" alt="National Board for Higher Mathematics Logo" class="header-logo"></a>
+      </div>
+      <a class="nsut-logo-link" href="https://www.nsut.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="NSUT official website">
+        <img src="assets/nsut-logo.png" alt="NSUT Logo" class="header-logo">
+      </a>
+    </div>
+  </div>
+
+  <!-- Deep Royal Navy Navigation Bar -->
+  <header class="site-header">
+    <div id="bar" aria-hidden="true"></div>
+    <div class="w nav-inner">
+      <a class="nav-mobile-brand" href="index.html">TRIKON · NSUT</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="notices.html">Notices</a>
+        <a href="events.html">Events</a>
+        <a href="about.html">About &amp; Team</a>
+      </nav>
+      <a href="admin.html" class="nav-admin-btn">Admin Login</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO PHOTO BANNER -->
+    <section class="hero-banner" aria-label="TRIKON — Society for Mathematics">
+      <img src="assets/hero-banner.jpg" alt="TRIKON Society for Mathematics at NSUT" class="hero-banner-img">
+      <div class="hero-banner-overlay">
+        <h1 class="hero-anim">TRIKON- SOCIETY FOR MATHEMATICS</h1>
+        <p class="hero-anim d1">WHERE CURIOSITY MEETS PURPOSE</p>
+      </div>
+    </section>
+
+    <!-- NOTICES / HIGHLIGHTS BAR -->
+    <div class="notices-bar">
+      <div class="w notices-inner">
+        <span class="notices-label">Recent Notices</span>
+        <div class="notices-track">
+          <div class="notice-scroll" id="notice-scroll">
+            <span>No new notices at the moment. Official announcements will appear here.</span>
+          </div>
+        </div>
+        <a class="notices-cta" href="notices.html">View all notices</a>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="w" style="padding-block:18px"><p>Turn on JavaScript to use the interactive mathematical graphics.</p></div>
+    </noscript>
+
+
+
+    <!-- WELCOME MESSAGE + COLLAPSIBLE PILLARS (NSS NSUT Cell Pattern) -->
+    <section class="welcome-message" id="what">
+      <div class="w">
+        <div class="welcome-letter" data-reveal>
+          <div class="welcome-letter-inner">
+            <figure class="welcome-advisor">
+              <img src="assets/dr-deepika-singh.jpg" alt="Dr. Deepika Singh, Assistant Professor, NSUT Mathematics">
+              <figcaption>
+                <strong>Dr. Deepika Singh</strong>
+                <span>Assistant Professor, NSUT Maths</span>
+              </figcaption>
+            </figure>
+            <div class="welcome-body">
+              <p class="welcome-salutation">Dear TRIKON Family and Friends,</p>
+              <p>We are thrilled to welcome you to the official website of <strong>TRIKON</strong>, the Mathematics Society of Netaji Subhas University of Technology. We are NSUT’s community for people who like asking “why?”. This is not about grades or exams — it is about finding patterns, solving problems together, and seeing mathematics at work in music, technology, finance, architecture, and design.</p>
+              <p>Whether you are exploring daily puzzles, testing ideas in the Maths Lab, or collaborating across disciplines on campus, we invite you to join us where curiosity meets purpose.</p>
+              <p><strong>Warm regards,</strong><br>TRIKON — The Mathematics Society of NSUT</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="collapsible-pillars" id="collapsiblePillars">
+          <div class="collapsible-pillars-inner">
+            <div class="pillars">
+              <article class="pillar">
+                <h3>Who we are</h3>
+                <p>Students who want to explore mathematics beyond the classroom, open to every discipline on campus.</p>
+              </article>
+              <article class="pillar">
+                <h3>Our vision</h3>
+                <p>A dynamic community where the beauty of mathematics is celebrated, analytical and creative thinking is nurtured, and students explore beyond every boundary.</p>
+              </article>
+              <article class="pillar">
+                <h3>Our mission</h3>
+                <p>To foster mathematical exploration, critical thinking and innovation, and create real opportunities to learn and collaborate.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="read-more-wrap">
+          <button type="button" class="read-more-btn" id="readMoreBtn" aria-expanded="false" aria-controls="collapsiblePillars">Read More</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTICES & ANNOUNCEMENTS -->
+    <section class="band-paper" id="notices">
+      <div class="w">
+        <div class="recent-events-header" data-reveal>
+          <h2>Notices</h2>
+          <a href="notices.html" class="view-all-events-button">View All Notices</a>
+        </div>
+        <div class="sec-rule" data-reveal style="--d:60ms"></div>
+        <div class="notice-board" id="home-notices" hidden data-reveal style="--d:100ms"></div>
+        <div class="empty-state" id="home-notices-empty" data-reveal style="--d:100ms">
+          No notices at the moment.
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- RECENT EVENTS (populated automatically from SITE.events when added) -->
+    <section class="band-paper" id="events">
+      <div class="w">
+        <div class="recent-events-header" data-reveal>
+          <h2>Recent Events</h2>
+          <a href="events.html" class="view-all-events-button">View All Events</a>
+        </div>
+        <div class="sec-rule" data-reveal style="--d:60ms"></div>
+        <div class="cards">
+          <article class="accent-saffron" data-reveal style="--d:100ms">
+            <h3>Dates coming soon</h3>
+            <p>The first TRIKON event will be announced here.</p>
+            <div class="card-foot">
+              <a class="btn btn-outline" href="events.html">View Events page →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN / CTA -->
+    <section class="dark-band geo-grid" id="join">
+      <div class="w">
+        <div class="join-box" data-reveal>
+          <div class="join-crest">
+            <img src="assets/logo.png" alt="TRIKON official crest">
+          </div>
+          <h2>Are you in?</h2>
+          <div class="sec-rule"></div>
+          <p class="lead">Where minds connect, ideas evolve and mathematics inspires infinite possibilities. Follow TRIKON to hear about our next event.</p>
+          <div id="links">
+            <span class="links-note">Social links coming soon.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-tri" aria-hidden="true"></div>
+    <div class="w">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="TRIKON emblem">
+            <div>
+              <strong>TRIKON</strong>
+              <span>The Mathematics Society of NSUT</span>
+            </div>
+          </div>
+          <p class="footer-addr">Netaji Subhas University of Technology<br>Sector 3, Dwarka, New Delhi 110078</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="notices.html">Notices</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="about.html">About &amp; Team</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TRIKON, The Mathematics Society of NSUT. All rights reserved.</span>
+        <span>Student-run Mathematics Society · NSUT New Delhi</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="sym" aria-hidden="true"></div>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

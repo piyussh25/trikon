@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Event Details — TRIKON · NSUT</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="w nav-inner">
+      <a class="nav-mobile-brand" href="index.html">TRIKON · NSUT</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="notices.html">Notices</a>
+        <a href="events.html">Events</a>
+        <a href="about.html">About &amp; Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero dark-band">
+      <div class="w">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="events.html">Events</a>
+          <span aria-hidden="true">/</span>
+          <span id="ev-crumb">Event</span>
+        </nav>
+        <h1 id="ev-title">Event Details</h1>
+        <p id="ev-date"></p>
+      </div>
+    </section>
+
+    <section class="band-light" style="padding-block:40px;">
+      <div class="w">
+        <div class="welcome-letter" style="margin-bottom:28px;">
+          <p id="ev-desc" style="margin-bottom:12px;"></p>
+          <div id="ev-drive-wrap"></div>
+        </div>
+
+        <h2 style="font-family:var(--font-sans);color:#0B1B34;margin-bottom:14px;">Event Photos</h2>
+        <div class="event-photo-grid" id="ev-photos"></div>
+        <div id="ev-load-more-wrap"></div>
+        <div class="empty-state" id="ev-photos-empty" hidden>No photos uploaded for this event yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const idx = parseInt(params.get('id') || '0', 10);
+
+      let adminEvents = [];
+      try { adminEvents = JSON.parse(localStorage.getItem('trikon_admin_events') || '[]'); } catch {}
+      const baseEvents = (typeof SITE !== 'undefined' && Array.isArray(SITE.events)) ? SITE.events : [];
+      const allEvents = [...(Array.isArray(adminEvents) ? adminEvents : []), ...baseEvents];
+      const ev = allEvents[idx];
+
+      if (!ev) {
+        document.getElementById('ev-title').textContent = 'Event Not Found';
+        document.getElementById('ev-desc').textContent = 'The requested event could not be found.';
+        return;
+      }
+
+      document.title = ev.title + ' — TRIKON · NSUT';
+      document.getElementById('ev-crumb').textContent = ev.title;
+      document.getElementById('ev-title').textContent = ev.title;
+      document.getElementById('ev-date').textContent = ev.date || '';
+      document.getElementById('ev-desc').textContent = ev.text || '';
+
+      if (ev.link) {
+        const a = document.createElement('a');
+        a.href = ev.link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'view-all-events-button';
+        a.style.display = 'inline-block';
+        a.textContent = 'Open Google Drive Folder ↗';
+        document.getElementById('ev-drive-wrap').append(a);
+      }
+
+      const photos = Array.isArray(ev.photos) ? ev.photos : [];
+      const grid = document.getElementById('ev-photos');
+      const moreWrap = document.getElementById('ev-load-more-wrap');
+
+      if (!photos.length) {
+        const match = ev.link && ev.link.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+        if (match) {
+          const frame = document.createElement('iframe');
+          frame.src = `https://drive.google.com/embeddedfolderview?id=${match[1]}#grid`;
+          frame.className = 'drive-gallery-frame';
+          frame.style.height = '520px';
+          frame.loading = 'lazy';
+          frame.title = ev.title + ' Photos';
+          grid.replaceWith(frame);
+        } else {
+          document.getElementById('ev-photos-empty').hidden = false;
+        }
+        return;
+      }
+
+      let shown = 0;
+      const batch = 10;
+      const renderBatch = () => {
+        photos.slice(shown, shown + batch).forEach(url => {
+          const card = document.createElement('a');
+          card.href = url;
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+          card.className = 'event-photo-card';
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = ev.title + ' photo';
+          img.loading = 'lazy';
+          card.append(img);
+          grid.append(card);
+        });
+        shown += Math.min(batch, photos.length - shown);
+      };
+
+      renderBatch();
+      if (photos.length > batch) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'load-more-photos-btn';
+        btn.textContent = `Load More Photos (${photos.length - shown} remaining)`;
+        btn.onclick = () => {
+          renderBatch();
+          if (shown >= photos.length) btn.remove();
+          else btn.textContent = `Load More Photos (${photos.length - shown} remaining)`;
+        };
+        moreWrap.append(btn);
+      }
+    })();
+  </script>
+</body>
+</html>
