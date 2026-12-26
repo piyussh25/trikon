@@ -82,26 +82,6 @@ const SITE={
       "text": "International Conference of Research and Mathematics",
       "link": "https://drive.google.com/drive/folders/1jB-9JlnPp5qQmbc6yNIYA1tOIsQHtHll",
       "photos": []
-    },
-    {
-      "title": "International Conference of Research and Mathematics",
-      "date": "22,23,24 December 2026 NSUT",
-      "text": "International Conference of Research and Mathematics",
-      "link": "https://drive.google.com/drive/folders/1jB-9JlnPp5qQmbc6yNIYA1tOIsQHtHll",
-      "photos": []
-    },
-    {
-      "title": "International Conference of Research and Mathematics",
-      "date": "22-24 December 2026",
-      "text": "International Conference of Research and Mathematics",
-      "link": "https://drive.google.com/drive/folders/1jB-9JlnPp5qQmbc6yNIYA1tOIsQHtHll",
-      "photos": []
-    },
-    {
-      "title": "International conference",
-      "date": "22 december 2026",
-      "text": "International conference organized by TRIKON — The Mathematics Society of NSUT.",
-      "link": "https://drive.google.com/drive/folders/1jB-9JlnPp5qQmbc6yNIYA1tOIsQHtHll"
     }
   ],
   "team": [
