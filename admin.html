@@ -451,6 +451,10 @@
     });
 
     function buildConfigContent() {
+      const hasN = localStorage.getItem('trikon_admin_notices') !== null;
+      const hasE = localStorage.getItem('trikon_admin_events') !== null;
+      const hasF = localStorage.getItem('trikon_admin_founders') !== null;
+      const hasT = localStorage.getItem('trikon_admin_team') !== null;
       const n = getAdminNotices();
       const e = getAdminEvents();
       const f = (() => { try { return JSON.parse(localStorage.getItem('trikon_admin_founders') || '[]'); } catch { return []; } })();
@@ -461,11 +465,11 @@
         email: base.email || '',
         phone: base.phone || '',
         facultyAdvisor: base.facultyAdvisor || '',
-        founders: f.length ? f : (base.founders || []),
+        founders: hasF ? f : (base.founders || []),
         joinForm: base.joinForm || '',
-        notices: [...n, ...(base.notices || [])],
-        events: [...e, ...(base.events || [])],
-        team: [...t, ...(base.team || [])]
+        notices: hasN ? n : (base.notices || []),
+        events: hasE ? e : (base.events || []),
+        team: hasT ? t : (base.team || [])
       };
       return '/* ===== EDIT ONLY THIS BLOCK TO UPDATE THE SITE ===== */\nconst SITE=' + JSON.stringify(merged, null, 2) + ';\n';
     }
