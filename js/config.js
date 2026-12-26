@@ -31,48 +31,6 @@ const SITE={
       "text": "Applications invited for Operations, PR, Technical, and Content teams (Room No. 4025B).",
       "file": "assets/notices/team-recruitment-2026.png",
       "link": "https://forms.gle/D9AUj6EJunUZcD5o9"
-    },
-    {
-      "title": "FINAL team selected for recruitment",
-      "date": "26 Dec 2026",
-      "text": "Final list of selected members for Operations, Tech & Media, PR, and Content teams.",
-      "file": "assets/notices/final-team-selected-2026.pdf",
-      "link": ""
-    },
-    {
-      "title": "Team Recruitment for TRIKON-2026",
-      "date": "6 Nov 2026",
-      "text": "Applications invited for Operations, PR, Technical, and Content teams (Room No. 4025B).",
-      "file": "assets/notices/team-recruitment-2026.png",
-      "link": "https://forms.gle/D9AUj6EJunUZcD5o9"
-    },
-    {
-      "title": "FINAL team selected for recruitment",
-      "date": "26 Dec 2026",
-      "text": "Final list of selected members for Operations, Tech & Media, PR, and Content teams.",
-      "file": "assets/notices/final-team-selected-2026.pdf",
-      "link": ""
-    },
-    {
-      "title": "Team Recruitment for TRIKON-2026",
-      "date": "6 Nov 2026",
-      "text": "Applications invited for Operations, PR, Technical, and Content teams (Room No. 4025B).",
-      "file": "assets/notices/team-recruitment-2026.png",
-      "link": "https://forms.gle/D9AUj6EJunUZcD5o9"
-    },
-    {
-      "title": "FINAL team selected for recruitment",
-      "date": "26 Dec 2026",
-      "text": "Final list of selected members for Operations, Tech & Media, PR, and Content teams.",
-      "file": "assets/notices/final-team-selected-2026.pdf",
-      "link": ""
-    },
-    {
-      "title": "Team Recruitment for TRIKON-2026",
-      "date": "6 Nov 2026",
-      "text": "Applications invited for Operations, PR, Technical, and Content teams (Room No. 4025B).",
-      "file": "assets/notices/team-recruitment-2026.png",
-      "link": "https://forms.gle/D9AUj6EJunUZcD5o9"
     }
   ],
   "events": [
