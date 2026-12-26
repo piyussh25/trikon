@@ -29,7 +29,12 @@ const SITE={
     }
   ],
   events:[
-    // {title:"Puzzle night", date:"15 January 2027", text:"One line about it", link:""},
+    {
+      title:"International conference",
+      date:"22 december 2026",
+      text:"International conference organized by TRIKON — The Mathematics Society of NSUT.",
+      link:""
+    }
   ],
   team:[
     // {name:"Full name", role:"President", link:""},
